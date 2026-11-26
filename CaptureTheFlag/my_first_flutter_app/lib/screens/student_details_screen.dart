@@ -145,10 +145,13 @@ class _StudentDetailsScreenState extends State<StudentDetailsScreen> {
             Text("Name: ${student.name}"),
             Text("Student ID: ${student.studentId}"),
             Text("Course: ${student.courseAndSection}"),
-            Text("Age: ${student.age}"),
-            Text("Hobby: ${student.hobby}"),
-            Text("Height: ${student.height}"),
-            Text("Favorite Subject: ${student.favoriteSubject}"),
+            if (student.yearLevel != null) Text("Year Level: ${student.yearLevel}"),
+            if (student.email != null) Text("Email: ${student.email}"),
+            if (student.age != null) Text("Age: ${student.age}"),
+            if (student.hobby != null) Text("Hobby: ${student.hobby}"),
+            if (student.height != 0) Text("Height: ${student.height}"),
+            if (student.favoriteSubject != null)
+              Text("Favorite Subject: ${student.favoriteSubject}"),
 
             const SizedBox(height: 20),
 

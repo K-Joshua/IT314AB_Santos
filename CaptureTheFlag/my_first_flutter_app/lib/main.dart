@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'screens/student_list_screen.dart';
 import 'screens/student_details_screen.dart';
 import 'screens/add_student_screen.dart';
+import 'model/student.dart';
 
 void main() {
   runApp(const MainApp());
@@ -20,10 +21,10 @@ class MainApp extends StatelessWidget {
 
       initialRoute: '/student-list',
 
-      onGenerateRoute: (settings) {
+      onGenerateRoute: (RouteSettings settings) {
         switch (settings.name) {
           case '/student-list':
-            return MaterialPageRoute(
+            return MaterialPageRoute<void>(
               builder: (context) => const Profiles(),
               settings: settings,
             );
@@ -31,7 +32,7 @@ class MainApp extends StatelessWidget {
           case '/student-details':
             final student = settings.arguments as Profile;
 
-            return MaterialPageRoute(
+            return MaterialPageRoute<void>(
               builder: (context) => StudentDetailsScreen(
                 student: student,
               ),
@@ -39,8 +40,13 @@ class MainApp extends StatelessWidget {
             );
 
           case '/add-student':
-            return MaterialPageRoute(
-              builder: (context) => const AddStudentScreen(),
+            final existingIds =
+                (settings.arguments as List<String>?) ?? const <String>[];
+
+            return MaterialPageRoute<Student>(
+              builder: (context) => AddStudentScreen(
+                existingStudentIds: existingIds,
+              ),
               settings: settings,
             );
 
